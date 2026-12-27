@@ -1,0 +1,197 @@
+ |<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Héric Moura</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #0d0d0d;
+            color: #00ff00;
+            overflow-x: hidden;
+            background-image: url('https://images.unsplash.com/photo-1547317058-fc36ec7e6aa6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=MnwzNjUyOXwwfDF8c2VhcmNofDJ8fGN5YmVycHVuayUyMGJhY2tncm91bmR8fDB8fHx8MTYyNzgyNzA4NA&ixlib=rb-1.2.1&q=80&w=1080');
+            background-size: cover;
+            background-blend-mode: multiply;
+            margin: 0;
+            padding: 0;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+            padding-bottom: 100px; /* Space for scrolling past the content */
+        }
+
+        .content {
+            text-align: center;
+            max-width: 750px;
+            margin: 20px auto; /* Adjust the margin here */
+            background: rgba(0, 0, 0, 0.95); /* Increased opacity for darker background */
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px #d9ff00;
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 150px;
+            border-radius: 50%;
+            border: 3px solid #d9ff00;
+        }
+
+        .navbar-nav .nav-item {
+            margin-left: 0px;
+            margin-right: 0px;
+        }
+
+        .certification-link,
+        .project-link {
+            color: #00ff00;
+            text-shadow: 0 0 5px #00ff00;
+        }
+
+        .certification-link:hover,
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+        h1, h2 {
+            font-family: 'Press Start 2P', cursive;
+            color: #eeff00;
+        }
+
+        a.nav-link {
+            color: #00ff00 !important;
+        }
+
+        a.nav-link:hover {
+            text-shadow: 0 0 5px #00ff00;
+        }
+
+        .text-4xl {
+            font-size: 2.5rem;
+        }
+
+        #matrix {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="matrix" width="1366" height="656"></canvas>
+    <div class="content-wrapper">
+        <div id="__next" class="container">
+            <div class="text-center mb-5">
+                <img alt="Héric Moura" loading="lazy" width="150" height="150" decoding="async" data-nimg="1" class="profile-img mx-auto d-block" src="cyber.jpeg">
+                <h1 class="text-4xl font-weight-bold mt-3">Héric Moura</h1>
+                <nav class="navbar navbar-expand-lg navbar-dark mt-3">
+                    <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                        <ul class="navbar-nav">
+                            <li class="nav-item">
+                                <a class="nav-link" href="/me">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/me/videos.html">Videos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/me/portuguese.html">Português</a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="content">
+                <div>
+                    <p class="font-weight-bold">Identidade Civil:</p>
+                    Nome: Héric Moura<br>
+                    Ocupação: Estudante de Serviço Social<br>
+                    Localização: Santos, Brasil<br>
+                    <br>
+                    <p class="font-weight-bold">Identidade Hacker:</p>
+                    Nome de Guerra: W3rá popygu@<br>
+                    Habilidades: Python, Django, OpenCV<br>
+                    Objetivos: Revolução Ecológica e Justiça Social<br>
+                    <br>
+                </div>
+                <p class="font-weight-bold">Resumo:</p>
+                Sou um estudante de Serviço Social que vive em Santos, Brasil. Mas também sou um hacker habilidoso e perigoso em Python, atormentado pela falta de dinheiro e uma missão revolucionária. <br>
+                <br>
+                Sou um defensor do código aberto, da liberdade digital, da revolução e do uso do poder da tecnologia e desobediência civil para impulsionar mudanças sociais.<br>
+                <br>
+                Num mundo onde os dados são uma nova moeda, sou o Robin Hood digital, roubando dos poderosos para devolver à natureza e ao povo. 
+                <br>
+                Um pirata virtual, um caubói dos teclados.
+                <br><br>
+
+
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <!-- Matrix effect script -->
+    <script>
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+
+        const drops = [];
+        for (let x = 0; x < columns; x++) {
+            drops[x] = 1;
+        }
+
+        function draw() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#00ff00';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters.charAt(Math.floor(Math.random() * letters.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+
+                drops[i]++;
+            }
+        }
+
+        setInterval(draw, 33);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const columns = canvas.width / fontSize;
+            drops.length = 0;
+            for (let x = 0; x < columns; x++) {
+                drops[x] = 1;
+            }
+        });
+    </script>
+</body>
+</html>
